@@ -1,0 +1,14 @@
+.rb-click-spark {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.rb-click-spark-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}

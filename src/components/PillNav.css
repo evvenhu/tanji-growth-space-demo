@@ -1,0 +1,254 @@
+.rb-pill-nav-shell {
+  position: relative;
+  z-index: 2;
+  width: max-content;
+  color: #514a46;
+}
+
+.rb-pill-nav {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.rb-pill-logo,
+.rb-pill-mobile-button {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.64);
+  border-radius: 50%;
+  color: #fff;
+  background: var(--pill-nav-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 20px rgba(70, 48, 36, 0.12);
+}
+
+.rb-pill-items {
+  height: 38px;
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  padding: 3px;
+  overflow: hidden;
+  border: 1px solid rgba(125, 102, 88, 0.16);
+  border-radius: 999px;
+  background: var(--pill-nav-base);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.66),
+    0 9px 26px rgba(70, 48, 36, 0.08);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  animation: rb-pill-enter 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.rb-pill-item {
+  position: relative;
+  min-width: 64px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  color: #6d645f;
+  background: var(--pill-nav-fill);
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: color 180ms ease, box-shadow 180ms ease, transform 120ms ease;
+}
+
+.rb-pill-item:active {
+  transform: scale(0.97);
+}
+
+.rb-pill-hover {
+  position: absolute;
+  left: 50%;
+  bottom: -78px;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: var(--pill-nav-accent);
+  transform: translateX(-50%) scale(0.18);
+  transform-origin: center bottom;
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rb-pill-label-stack {
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  line-height: 1;
+}
+
+.rb-pill-label,
+.rb-pill-label-hover {
+  grid-area: 1 / 1;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
+}
+
+.rb-pill-label-hover {
+  color: #fff;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.rb-pill-item:hover:not(.is-active) .rb-pill-hover,
+.rb-pill-item:focus-visible:not(.is-active) .rb-pill-hover {
+  transform: translateX(-50%) scale(1.18);
+}
+
+.rb-pill-item:hover:not(.is-active) .rb-pill-label,
+.rb-pill-item:focus-visible:not(.is-active) .rb-pill-label {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.rb-pill-item:hover:not(.is-active) .rb-pill-label-hover,
+.rb-pill-item:focus-visible:not(.is-active) .rb-pill-label-hover {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.rb-pill-item.is-active {
+  color: #fff;
+  background: var(--pill-nav-accent);
+  box-shadow: 0 6px 14px rgba(24, 125, 112, 0.19);
+}
+
+.rb-pill-mobile-button {
+  display: none;
+  padding: 0;
+  border: 0;
+}
+
+.rb-pill-mobile-button span {
+  position: absolute;
+  width: 15px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: #fff;
+  transition: transform 220ms ease;
+}
+
+.rb-pill-mobile-button span:first-child {
+  transform: translateY(-3px);
+}
+
+.rb-pill-mobile-button span:last-child {
+  transform: translateY(3px);
+}
+
+.rb-pill-mobile-button.is-open span:first-child {
+  transform: rotate(45deg);
+}
+
+.rb-pill-mobile-button.is-open span:last-child {
+  transform: rotate(-45deg);
+}
+
+.rb-pill-mobile-popover {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  width: 178px;
+  display: grid;
+  gap: 4px;
+  padding: 6px;
+  visibility: hidden;
+  opacity: 0;
+  border: 1px solid rgba(125, 102, 88, 0.17);
+  border-radius: 14px;
+  background: rgba(255, 252, 250, 0.94);
+  box-shadow: 0 18px 44px rgba(70, 48, 36, 0.16);
+  backdrop-filter: blur(22px) saturate(130%);
+  -webkit-backdrop-filter: blur(22px) saturate(130%);
+  transform: translateY(8px) scale(0.97);
+  transform-origin: top right;
+  transition: opacity 180ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1), visibility 180ms;
+}
+
+.rb-pill-mobile-popover.is-open {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.rb-pill-mobile-popover button {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  color: #655d58;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 620;
+  text-align: left;
+}
+
+.rb-pill-mobile-popover button:hover,
+.rb-pill-mobile-popover button.is-active {
+  color: var(--pill-nav-accent);
+  background: rgba(218, 240, 234, 0.78);
+}
+
+.rb-pill-mobile-popover i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+}
+
+.rb-pill-mobile-popover button.is-active i {
+  opacity: 1;
+}
+
+@keyframes rb-pill-enter {
+  from { opacity: 0; transform: scaleX(0.82); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+
+@media (max-width: 580px) {
+  .rb-pill-items {
+    display: none;
+  }
+
+  .rb-pill-mobile-button {
+    display: grid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-pill-items {
+    animation: none;
+  }
+
+  .rb-pill-hover,
+  .rb-pill-label,
+  .rb-pill-label-hover,
+  .rb-pill-mobile-button span,
+  .rb-pill-mobile-popover {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .rb-pill-items,
+  .rb-pill-mobile-popover {
+    background: #fff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

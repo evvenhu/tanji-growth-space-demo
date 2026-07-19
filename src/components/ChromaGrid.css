@@ -1,0 +1,130 @@
+.rb-chroma-grid {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  display: grid;
+  gap: 14px;
+  --chroma-x: 50%;
+  --chroma-y: 50%;
+  --chroma-radius: 280px;
+}
+
+.rb-chroma-cell {
+  position: relative;
+  min-width: 0;
+  border-radius: 10px;
+  --cell-x: 50%;
+  --cell-y: 50%;
+}
+
+.rb-chroma-cell::before,
+.rb-chroma-cell::after {
+  position: absolute;
+  inset: -1px;
+  z-index: 4;
+  content: "";
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.rb-chroma-cell::before {
+  background: radial-gradient(
+    180px circle at var(--cell-x) var(--cell-y),
+    color-mix(in srgb, var(--chroma-tone) 16%, transparent),
+    transparent 68%
+  );
+}
+
+.rb-chroma-cell::after {
+  padding: 1px;
+  background: radial-gradient(
+    130px circle at var(--cell-x) var(--cell-y),
+    color-mix(in srgb, var(--chroma-tone) 78%, white),
+    transparent 72%
+  );
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+}
+
+.rb-chroma-cell:hover::before,
+.rb-chroma-cell:hover::after,
+.rb-chroma-cell:focus-within::before,
+.rb-chroma-cell:focus-within::after {
+  opacity: 1;
+}
+
+.rb-chroma-overlay,
+.rb-chroma-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: 10px;
+}
+
+.rb-chroma-overlay {
+  opacity: 0.2;
+  background: rgba(91, 77, 68, 0.1);
+  backdrop-filter: saturate(0.72) brightness(0.99);
+  -webkit-backdrop-filter: saturate(0.72) brightness(0.99);
+  mask-image: radial-gradient(
+    circle var(--chroma-radius) at var(--chroma-x) var(--chroma-y),
+    transparent 0%,
+    transparent 28%,
+    rgba(0, 0, 0, 0.2) 58%,
+    #000 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle var(--chroma-radius) at var(--chroma-x) var(--chroma-y),
+    transparent 0%,
+    transparent 28%,
+    rgba(0, 0, 0, 0.2) 58%,
+    #000 100%
+  );
+  transition: opacity 260ms ease;
+}
+
+.rb-chroma-fade {
+  opacity: 0.05;
+  background: rgba(241, 235, 230, 0.35);
+  transition: opacity 360ms ease;
+}
+
+.rb-chroma-grid[data-active="true"] .rb-chroma-overlay {
+  opacity: 1;
+}
+
+.rb-chroma-grid[data-active="true"] .rb-chroma-fade {
+  opacity: 0;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .rb-chroma-overlay,
+  .rb-chroma-fade {
+    display: none;
+  }
+
+  .rb-chroma-cell::before,
+  .rb-chroma-cell::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-chroma-cell::before,
+  .rb-chroma-cell::after,
+  .rb-chroma-overlay,
+  .rb-chroma-fade {
+    transition: none;
+  }
+}
+
+@supports not (backdrop-filter: saturate(0.72)) {
+  .rb-chroma-overlay {
+    background: rgba(91, 77, 68, 0.06);
+  }
+}
